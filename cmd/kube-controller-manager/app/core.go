@@ -655,7 +655,7 @@ func startGarbageCollectorController(ctx context.Context, controllerContext Cont
 	config.QPS *= 2
 	gcHTTPClient, err := restclient.HTTPClientFor(config)
 	if err != nil {
-		return nil, err
+		return nil, true, err
 	}
 	gcHTTPClient.CheckRedirect = func(req *http.Request, via []*http.Request) error {
 		return fmt.Errorf("unexpected redirect to %q", req.URL.String())
